@@ -27,6 +27,10 @@ jobs:
         include:
           - os: macos-15
             file: Radish-mac-apple.tar.gz
+          - os: macos-14
+            file: Radish-mac-apple.tar.gz
+          - os: macos-26
+            file: Radish-mac-apple.tar.gz
           - os: macos-15-intel
             file: Radish-mac-intel.tar.gz
           - os: windows-latest
@@ -89,6 +93,8 @@ jobs:
           name: ${{ matrix.file }}
           path: ${{ matrix.file }}
           retention-days: 14
+          # Several Apple-chip machines may build the same file; any one of them is enough.
+          overwrite: true
 
 
   version:
