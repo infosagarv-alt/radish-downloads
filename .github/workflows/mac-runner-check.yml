@@ -1,0 +1,16 @@
+# Temporary: shows which Apple-chip runner labels GitHub can start right now.
+name: Mac runner check
+on:
+  push:
+    branches: [claude/mac-runner-check]
+permissions: {}
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && uname -m
